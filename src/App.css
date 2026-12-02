@@ -621,3 +621,64 @@ fieldset.question:disabled {
   display: grid;
   place-items: center;
 }
+.toggle-btn {
+  position: relative;
+  color: var(--muted);
+  background: transparent;
+  border-color: transparent;
+}
+.toggle-btn.on {
+  color: var(--good);
+}
+/* Spotify-style dot under the icon when shuffle is on */
+.toggle-btn.on::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--good);
+}
+.segmented {
+  display: flex;
+  margin: 4px auto 8px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.segmented button {
+  background: none;
+  border: 0;
+  padding: 8px 16px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.segmented button.active {
+  background: var(--accent-2);
+  color: white;
+}
+.card.shared {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 24px;
+  border-color: var(--accent);
+}
+.card.shared small {
+  width: 100%;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.muted {
+  color: var(--muted);
+}

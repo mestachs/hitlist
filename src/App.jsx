@@ -16,13 +16,27 @@ const PLAYLISTS = [
 const ROUNDS = 10;
 const SNIPPET_START = 60;
 const SNIPPET_SECONDS = 20;
-const RING = 2 * Math.PI * 46;
+const MIX = "mix";
+const norm = (text) => text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
+// shared listen-mode link: #mode=listen&p=<playlist>&v=<videoId>[&all=1][&shuffle=0]
+function parseShareLink() {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const p = params.get("p");
+  if (params.get("mode") !== "listen" || !(p === MIX || PLAYLISTS.some((pl) => pl.id === p))) return null;
+  return { p, v: params.get("v"), all: params.get("all") === "1", shuffled: params.get("shuffle") !== "0" };
+}
+
+const RING =2 * Math.PI * 46;
 
 const ICONS = {
   prev: "M6 5h2v14H6zM20 5v14L9 12z",
   next: "M16 5h2v14h-2zM4 5v14l11-7z",
   play: "M7 4v16l13-8z",
   pause: "M6 4h4v16H6zM14 4h4v16h-4z",
+  share:
+    "M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z",
+  shuffle:
+    "M10.59 9.17 5.41 4 4 5.41l5.17 5.17zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04z",
 };
 const Icon = ({ name }) => (
   <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden>
@@ -40,7 +54,8 @@ export default function App() {
   const [lang, setLang] = useState(detectLang);
   const t = translator(lang);
   const [playlists, setPlaylists] = useState({});
-  const [playlistId, setPlaylistId] = useState(lang);
+  const [shared, setShared] = useState(parseShareLink);
+  const [playlistId, setPlaylistId] = useState(() => shared?.p ?? lang);
   const [playerReady, setPlayerReady] = useState(false);
 
   const [phase, setPhase] = useState("menu"); // menu | listening | revealed | over
@@ -52,7 +67,7 @@ export default function App() {
   const [snippetOver, setSnippetOver] = useState(false);
   const [notice, setNotice] = useState("");
   const [playing, setPlaying] = useState(false);
-  const [radio, setRadio] = useState({ songs: [], index: 0 });
+  const [radio, setRadio] = useState({ base: [], songs: [], index: 0, shuffled: true, all: false });
   const player = useRef(null);
 
   useEffect(() => {
@@ -66,6 +81,25 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // songs of a playlist; the random mix pools every loaded playlist without duplicates
+  function songsOf(id) {
+    if (id !== MIX) return playlists[id]?.songs ?? [];
+    const seen = new Set();
+    const songs = [];
+    for (const p of Object.values(playlists)) {
+      for (const s of p.songs) {
+        const keys = [s.videoId, norm(`${s.artist}|${s.title}`)];
+        if (keys.some((k) => seen.has(k))) continue;
+        keys.forEach((k) => seen.add(k));
+        songs.push(s);
+      }
+    }
+    return songs;
+  }
+  const mixCount = songsOf(MIX).length;
+  const sharedSong = shared?.v ? songsOf(MIX).find((s) => s.videoId === shared.v) : undefined;
+  const canStart = playerReady && songsOf(playlistId).length > 0;
 
   const score = history.reduce((sum, h) => sum + h.points, 0);
   const maxScore = history.reduce((sum, h) => sum + QUESTIONS[h.type].points, 0);
@@ -88,7 +122,8 @@ export default function App() {
   }
 
   function startGame() {
-    const songs = shuffle(playlists[playlistId].songs.filter((s) => s.videoId && s.releaseYear));
+    setShared(null);
+    const songs = shuffle(songsOf(playlistId).filter((s) => s.videoId && s.releaseYear));
     setTotalRounds(Math.min(ROUNDS, songs.length));
     setHistory([]);
     startRound(songs);
@@ -111,14 +146,66 @@ export default function App() {
   }
 
   // listen-only mode: full songs, one after the other, only artist + title shown
-  function startRadio() {
-    const songs = shuffle(playlists[playlistId].songs.filter((s) => s.videoId));
-    radioGo(songs, 0);
+  // opts (from a shared link): playlist id, all playlists, shuffle, song to start with
+  function startRadio(opts = {}) {
+    const id = opts.id ?? playlistId;
+    const all = opts.all ?? id === MIX;
+    const shuffled = opts.shuffled ?? radio.shuffled;
+    const base = songsOf(all ? MIX : id).filter((s) => s.videoId);
+    const first = opts.videoId ? base.find((s) => s.videoId === opts.videoId) : undefined;
+    const songs = arrange(base, shuffled, first);
+    setPlaylistId(id);
+    setShared(null);
+    setRadio((r) => ({ ...r, base, all, shuffled }));
+    radioGo(songs, first ? songs.indexOf(first) : 0);
+  }
+
+  function flash(message) {
+    setNotice(message);
+    setTimeout(() => setNotice(""), 2500);
+  }
+
+  async function shareTrack() {
+    const url = window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: `${track.title} — ${track.artist}`, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        flash(t("linkCopied"));
+      }
+    } catch {
+      // share sheet dismissed or clipboard refused: the link is still in the address bar
+    }
+  }
+
+  // order of the list: playlist order or shuffled; the current song (if any, and in the list) stays first when shuffling
+  function arrange(base, shuffled, current) {
+    const keep = current && base.find((s) => s.videoId === current.videoId);
+    if (!shuffled) return base;
+    return keep ? [keep, ...shuffle(base.filter((s) => s !== keep))] : shuffle(base);
+  }
+
+  // re-arranges the list without interrupting the current song; starts the new list if the song is not in it
+  function rearrange(base, shuffled, all) {
+    const current = radio.songs[radio.index];
+    const songs = arrange(base, shuffled, current);
+    const index = songs.findIndex((s) => s.videoId === current?.videoId);
+    setRadio((r) => ({ ...r, base, shuffled, all }));
+    if (index >= 0) setRadio((r) => ({ ...r, songs, index }));
+    else radioGo(songs, 0);
+  }
+
+  function toggleShuffle() {
+    rearrange(radio.base, !radio.shuffled, radio.all);
+  }
+
+  function setRadioScope(all) {
+    rearrange(songsOf(all ? MIX : playlistId).filter((s) => s.videoId), radio.shuffled, all);
   }
 
   function radioGo(songs, index) {
     const i = (index + songs.length) % songs.length;
-    setRadio({ songs, index: i });
+    setRadio((r) => ({ ...r, songs, index: i }));
     setPhase("radio");
     player.current.play(songs[i].videoId, 0, Infinity);
   }
@@ -137,8 +224,7 @@ export default function App() {
   function skipUnavailable() {
     if (phase === "radio") return radioGo(radio.songs, radio.index + 1);
     if (phase !== "listening") return;
-    setNotice(t("unavailable"));
-    setTimeout(() => setNotice(""), 2500);
+    flash(t("unavailable"));
     if (!queue.length) return setPhase("over");
     const [song] = queue;
     startRound(queue);
@@ -149,6 +235,19 @@ export default function App() {
   const inGame = phase === "ready" || phase === "listening" || phase === "revealed";
   const onStage = inGame || phase === "radio";
   const track = phase === "radio" ? radio.songs[radio.index] : null;
+
+  // keep the address bar on the current song in listen mode, so it can be bookmarked or shared
+  useEffect(() => {
+    const clean = window.location.pathname + window.location.search;
+    if (phase !== "radio" || !track) {
+      if (!shared && window.location.hash) window.history.replaceState(null, "", clean);
+      return;
+    }
+    const params = new URLSearchParams({ mode: "listen", p: playlistId, v: track.videoId });
+    if (radio.all && playlistId !== MIX) params.set("all", "1");
+    if (!radio.shuffled) params.set("shuffle", "0");
+    window.history.replaceState(null, "", `${clean}#${params}`);
+  }, [phase, track, playlistId, radio.all, radio.shuffled, shared]);
   const roundNumber = Math.min(history.length + (phase === "revealed" ? 0 : 1), totalRounds);
   const remaining = Math.ceil(SNIPPET_SECONDS * (1 - progress));
   // video hidden on the "Ready?" screen and whenever it is not playing (YouTube shows its own overlays then)
@@ -188,6 +287,19 @@ export default function App() {
             Hit<span>list</span>
           </h1>
           <p className="tagline">{t("tagline")}</p>
+          {sharedSong && (
+            <div className="card shared">
+              <small>{t("sharedSong")}</small>
+              <b>{sharedSong.title}</b> <span className="muted">{sharedSong.artist}</span>
+              <button
+                className="btn primary"
+                disabled={!canStart}
+                onClick={() => startRadio({ id: shared.p, all: shared.all, shuffled: shared.shuffled, videoId: shared.v })}
+              >
+                🎧 {t("listenNow")}
+              </button>
+            </div>
+          )}
           <h3>{t("choosePlaylist")}</h3>
           <div className="playlists">
             {PLAYLISTS.map((p) => (
@@ -202,11 +314,20 @@ export default function App() {
                 <small>{playlists[p.id] ? t("songs", { n: playlists[p.id].songs.length }) : t("loading")}</small>
               </button>
             ))}
+            <button
+              className={`playlist ${playlistId === MIX ? "selected" : ""}`}
+              onClick={() => setPlaylistId(MIX)}
+              disabled={!mixCount}
+            >
+              <span className="flag">🎲</span>
+              <b>{t("randomMix")}</b>
+              <small>{t("songs", { n: mixCount })}</small>
+            </button>
           </div>
-          <button className="btn primary big" onClick={startGame} disabled={!playerReady || !playlists[playlistId]}>
+          <button className="btn primary big" onClick={startGame} disabled={!canStart}>
             ▶ {playerReady ? t("start") : t("loading")}
           </button>
-          <button className="btn ghost" onClick={startRadio} disabled={!playerReady || !playlists[playlistId]}>
+          <button className="btn ghost" onClick={() => startRadio()} disabled={!canStart}>
             🎧 {t("listenOnly")}
           </button>
           <p className="hint">{t("rounds", { n: ROUNDS })} · {SNIPPET_SECONDS}{t("s")}</p>
@@ -294,6 +415,15 @@ export default function App() {
             <div className="card now-playing">
               <h2 className="song-title">{track.title}</h2>
               <p className="song-artist">{track.artist}</p>
+              <a
+                className="yt-link"
+                href={`https://www.youtube.com/watch?v=${track.videoId}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => player.current.pause()}
+              >
+                ▶ {t("watchOnYoutube")}
+              </a>
               <div className="controls">
                 <button className="round-btn" onClick={() => radioGo(radio.songs, radio.index - 1)} aria-label="previous">
                   <Icon name="prev" />
@@ -308,8 +438,30 @@ export default function App() {
                 <button className="round-btn" onClick={() => radioGo(radio.songs, radio.index + 1)} aria-label="next">
                   <Icon name="next" />
                 </button>
+                <button
+                  className={`round-btn toggle-btn ${radio.shuffled ? "on" : ""}`}
+                  onClick={toggleShuffle}
+                  aria-label={t("shuffle")}
+                  aria-pressed={radio.shuffled}
+                  title={t("shuffle")}
+                >
+                  <Icon name="shuffle" />
+                </button>
+                <button className="round-btn toggle-btn" onClick={shareTrack} aria-label={t("share")} title={t("share")}>
+                  <Icon name="share" />
+                </button>
               </div>
             </div>
+            {playlistId !== MIX && (
+              <div className="segmented" role="group">
+                <button className={radio.all ? "" : "active"} onClick={() => setRadioScope(false)} aria-pressed={!radio.all}>
+                  {PLAYLISTS.find((p) => p.id === playlistId)?.flag} {playlists[playlistId]?.name}
+                </button>
+                <button className={radio.all ? "active" : ""} onClick={() => setRadioScope(true)} aria-pressed={radio.all}>
+                  🎲 {t("allPlaylists")}
+                </button>
+              </div>
+            )}
             <ol className="recap tracklist">
               {radio.songs.map((s, i) => (
                 <li key={s.videoId + i} className={i === radio.index ? "current" : ""}>
