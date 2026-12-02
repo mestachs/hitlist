@@ -1,0 +1,590 @@
+{
+    "name": "Dance / party",
+    "songs": [
+        {
+            "videoId": "iKr9wZpjBqE",
+            "title": "Rock the Boat",
+            "artist": "The Hues Corporation",
+            "album": null,
+            "releaseYear": "1974",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "O0_H3F84Yjk",
+            "title": "That's the Way (I Like It)",
+            "artist": "KC and the Sunshine Band",
+            "album": null,
+            "releaseYear": "1975",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "FYGTT7YhywA",
+            "title": "Daddy Cool",
+            "artist": "Boney M.",
+            "album": null,
+            "releaseYear": "1976",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "yEbaeLv-aOo",
+            "title": "I Feel Love",
+            "artist": "Donna Summer",
+            "album": null,
+            "releaseYear": "1977",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "l3QxT-w3WMo",
+            "title": "Rivers of Babylon",
+            "artist": "Boney M.",
+            "album": null,
+            "releaseYear": "1978",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "CS9OO0S5w2k",
+            "title": "Y.M.C.A.",
+            "artist": "Village People",
+            "album": null,
+            "releaseYear": "1978",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "aXgSHL7efKg",
+            "title": "Le Freak",
+            "artist": "Chic",
+            "album": null,
+            "releaseYear": "1978",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "Gs069dndIYk",
+            "title": "September",
+            "artist": "Earth, Wind & Fire",
+            "album": null,
+            "releaseYear": "1978",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "yURRmWtbTbo",
+            "title": "Don't Stop 'Til You Get Enough",
+            "artist": "Michael Jackson",
+            "album": null,
+            "releaseYear": "1979",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "uyGY2NfYpeE",
+            "title": "We Are Family",
+            "artist": "Sister Sledge",
+            "album": null,
+            "releaseYear": "1979",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "Po0BbGMSX4g",
+            "title": "Upside Down",
+            "artist": "Diana Ross",
+            "album": null,
+            "releaseYear": "1980",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "3GwjfUFyY6M",
+            "title": "Celebration",
+            "artist": "Kool & the Gang",
+            "album": null,
+            "releaseYear": "1980",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "rY0WxgSXdEE",
+            "title": "Another One Bites the Dust",
+            "artist": "Queen",
+            "album": null,
+            "releaseYear": "1980",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "ILWSp0m9G2U",
+            "title": "Flashdance... What a Feeling",
+            "artist": "Irene Cara",
+            "album": null,
+            "releaseYear": "1983",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "PIb6AZdTr-A",
+            "title": "Girls Just Want to Have Fun",
+            "artist": "Cyndi Lauper",
+            "album": null,
+            "releaseYear": "1983",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "pIgZ7gMze7A",
+            "title": "Wake Me Up Before You Go-Go",
+            "artist": "Wham!",
+            "album": null,
+            "releaseYear": "1984",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "y-H895vrIU8",
+            "title": "Rock Me Amadeus",
+            "artist": "Falco",
+            "album": null,
+            "releaseYear": "1985",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "52iW3lcpK5M",
+            "title": "Into the Groove",
+            "artist": "Madonna",
+            "album": null,
+            "releaseYear": "1985",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "dQw4w9WgXcQ",
+            "title": "Never Gonna Give You Up",
+            "artist": "Rick Astley",
+            "album": null,
+            "releaseYear": "1987",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "eH3giaIzONA",
+            "title": "I Wanna Dance with Somebody",
+            "artist": "Whitney Houston",
+            "album": null,
+            "releaseYear": "1987",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "KJxJxr9RlKM",
+            "title": "Good Life",
+            "artist": "Inner City",
+            "album": null,
+            "releaseYear": "1988",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "M0quXl_od3g",
+            "title": "Ride on Time",
+            "artist": "Black Box",
+            "album": null,
+            "releaseYear": "1989",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "9EcjWd-O4jI",
+            "title": "Pump Up the Jam",
+            "artist": "Technotronic",
+            "album": null,
+            "releaseYear": "1989",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "GuJQSAiODqI",
+            "title": "Vogue",
+            "artist": "Madonna",
+            "album": null,
+            "releaseYear": "1990",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "nm6DO_7px1I",
+            "title": "The Power",
+            "artist": "Snap!",
+            "album": null,
+            "releaseYear": "1990",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "etviGf1uWlg",
+            "title": "Groove Is in the Heart",
+            "artist": "Deee-Lite",
+            "album": null,
+            "releaseYear": "1990",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "LaTGrV58wec",
+            "title": "Gonna Make You Sweat (Everybody Dance Now)",
+            "artist": "C+C Music Factory",
+            "album": null,
+            "releaseYear": "1990",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "_KztNIg4cvE",
+            "title": "Gypsy Woman (She's Homeless)",
+            "artist": "Crystal Waters",
+            "album": null,
+            "releaseYear": "1991",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "oW0VovnyjPY",
+            "title": "It's My Life",
+            "artist": "Dr. Alban",
+            "album": null,
+            "releaseYear": "1992",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "HEXWRTEbj1I",
+            "title": "What Is Love",
+            "artist": "Haddaway",
+            "album": null,
+            "releaseYear": "1993",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "7kmEEkECFQw",
+            "title": "No Limit",
+            "artist": "2 Unlimited",
+            "album": null,
+            "releaseYear": "1993",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "ZMtf_ouMTHw",
+            "title": "Mr. Vain",
+            "artist": "Culture Beat",
+            "album": null,
+            "releaseYear": "1993",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "CC5ca6Hsb2Q",
+            "title": "Children",
+            "artist": "Robert Miles",
+            "album": null,
+            "releaseYear": "1995",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "p3l7fgvrEKM",
+            "title": "Freed from Desire",
+            "artist": "Gala",
+            "album": null,
+            "releaseYear": "1996",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "wmin5WkOuPw",
+            "title": "Firestarter",
+            "artist": "The Prodigy",
+            "album": null,
+            "releaseYear": "1996",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "K0HSD_i2DvA",
+            "title": "Around the World",
+            "artist": "Daft Punk",
+            "album": null,
+            "releaseYear": "1997",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "nZXRV4MezEw",
+            "title": "Believe",
+            "artist": "Cher",
+            "album": null,
+            "releaseYear": "1998",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "FQlAEiCb8m0",
+            "title": "Music Sounds Better with You",
+            "artist": "Stardust",
+            "album": null,
+            "releaseYear": "1998",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "y6120QOlsfU",
+            "title": "Sandstorm",
+            "artist": "Darude",
+            "album": null,
+            "releaseYear": "1999",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "mMfxI3r_LyA",
+            "title": "Lady (Hear Me Tonight)",
+            "artist": "Modjo",
+            "album": null,
+            "releaseYear": "2000",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "FI3gn4APNXc",
+            "title": "Groovejet (If This Ain't Love)",
+            "artist": "Spiller",
+            "album": null,
+            "releaseYear": "2000",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "c18441Eh_WE",
+            "title": "Can't Get You Out of My Head",
+            "artist": "Kylie Minogue",
+            "album": null,
+            "releaseYear": "2001",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "V0PisGe66mY",
+            "title": "The Ketchup Song (Aserejé)",
+            "artist": "Las Ketchup",
+            "album": null,
+            "releaseYear": "2002",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "qetW6R9Jxs4",
+            "title": "Call on Me",
+            "artist": "Eric Prydz",
+            "album": null,
+            "releaseYear": "2004",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "EDwb9jOVRtU",
+            "title": "Hung Up",
+            "artist": "Madonna",
+            "album": null,
+            "releaseYear": "2005",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "3gOHvDP_vCs",
+            "title": "SexyBack",
+            "artist": "Justin Timberlake",
+            "album": null,
+            "releaseYear": "2006",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "sy1dYFGkPUE",
+            "title": "D.A.N.C.E.",
+            "artist": "Justice",
+            "album": null,
+            "releaseYear": "2007",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "zudbz4hOcbc",
+            "title": "When Love Takes Over",
+            "artist": "David Guetta",
+            "album": null,
+            "releaseYear": "2009",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "qrO4YZeyl0I",
+            "title": "Bad Romance",
+            "artist": "Lady Gaga",
+            "album": null,
+            "releaseYear": "2009",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "iP6XpLQM2Cs",
+            "title": "Tik Tok",
+            "artist": "Kesha",
+            "album": null,
+            "releaseYear": "2009",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "KQ6zr6kCPj8",
+            "title": "Party Rock Anthem",
+            "artist": "LMFAO",
+            "album": null,
+            "releaseYear": "2011",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "_ovdm2yX4MA",
+            "title": "Levels",
+            "artist": "Avicii",
+            "album": null,
+            "releaseYear": "2011",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "tg00YEETFzg",
+            "title": "We Found Love",
+            "artist": "Rihanna",
+            "album": null,
+            "releaseYear": "2011",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "1y6smkh6c-0",
+            "title": "Don't You Worry Child",
+            "artist": "Swedish House Mafia",
+            "album": null,
+            "releaseYear": "2012",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "IcrbM1l_BoI",
+            "title": "Wake Me Up",
+            "artist": "Avicii",
+            "album": null,
+            "releaseYear": "2013",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "ebXbLfLACGM",
+            "title": "Summer",
+            "artist": "Calvin Harris",
+            "album": null,
+            "releaseYear": "2014",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "YqeW9_5kURI",
+            "title": "Lean On",
+            "artist": "Major Lazer",
+            "album": null,
+            "releaseYear": "2015",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "kOkQ4T5WO9E",
+            "title": "This Is What You Came For",
+            "artist": "Calvin Harris",
+            "album": null,
+            "releaseYear": "2016",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "k2qgadSvNyU",
+            "title": "New Rules",
+            "artist": "Dua Lipa",
+            "album": null,
+            "releaseYear": "2017",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "DkeiKbqa02g",
+            "title": "One Kiss",
+            "artist": "Calvin Harris & Dua Lipa",
+            "album": null,
+            "releaseYear": "2018",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "oygrmJFKYZY",
+            "title": "Don't Start Now",
+            "artist": "Dua Lipa",
+            "album": null,
+            "releaseYear": "2019",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "iz1rIp1-b-Y",
+            "title": "Break My Soul",
+            "artist": "Beyoncé",
+            "album": null,
+            "releaseYear": "2022",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "IXXxciRUMzE",
+            "title": "About Damn Time",
+            "artist": "Lizzo",
+            "album": null,
+            "releaseYear": "2022",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "90RLzVUuXe4",
+            "title": "I'm Good (Blue)",
+            "artist": "David Guetta & Bebe Rexha",
+            "album": null,
+            "releaseYear": "2022",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "p6Cnazi_Fi0",
+            "title": "Padam Padam",
+            "artist": "Kylie Minogue",
+            "album": null,
+            "releaseYear": "2023",
+            "genre": null,
+            "description": null
+        }
+    ]
+}
