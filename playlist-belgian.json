@@ -182,6 +182,15 @@
             "description": null
         },
         {
+            "videoId": "xVUfPK4OC6s",
+            "title": "Sur un prélude de Bach",
+            "artist": "Maurane",
+            "album": null,
+            "releaseYear": "1991",
+            "genre": null,
+            "description": null
+        },
+        {
             "videoId": "B2U1SJorwK4",
             "title": "Injected with a Poison",
             "artist": "Praga Khan",
@@ -263,6 +272,15 @@
             "description": null
         },
         {
+            "videoId": "dppcuKJrqbE",
+            "title": "2 Wicky",
+            "artist": "Hooverphonic",
+            "album": null,
+            "releaseYear": "1996",
+            "genre": null,
+            "description": null
+        },
+        {
             "videoId": "-jNfMIyYozk",
             "title": "Universal Nation",
             "artist": "Push",
@@ -284,6 +302,33 @@
             "videoId": "LEremyjd0bk",
             "title": "Parce que c'est toi",
             "artist": "Axelle Red",
+            "album": null,
+            "releaseYear": "1999",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "HNC-PYKhK_o",
+            "title": "My Bond with You and Your Planet: Disco!",
+            "artist": "Zita Swoon",
+            "album": null,
+            "releaseYear": "1999",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "icTh5GFq1vM",
+            "title": "Wrong",
+            "artist": "Novastar",
+            "album": null,
+            "releaseYear": "1999",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "0sheAuRq04Q",
+            "title": "Life",
+            "artist": "Arid",
             "album": null,
             "releaseYear": "1999",
             "genre": null,
@@ -407,11 +452,47 @@
             "description": null
         },
         {
+            "videoId": "EorPxLLrYmg",
+            "title": "Broad Daylight",
+            "artist": "Gabriel Rios",
+            "album": null,
+            "releaseYear": "2004",
+            "genre": null,
+            "description": null
+        },
+        {
             "videoId": "3OuRT4D__PA",
             "title": "Le quartier de la gare",
             "artist": "Été 67",
             "album": null,
             "releaseYear": "2005",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "36Smyhw70ow",
+            "title": "Sluggish Lovers",
+            "artist": "Montevideo",
+            "album": null,
+            "releaseYear": "2006",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "ZzBFidOU1MY",
+            "title": "You Don't Know",
+            "artist": "Milow",
+            "album": null,
+            "releaseYear": "2006",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "C3C-TFZL9LU",
+            "title": "Sweet Protection",
+            "artist": "Sharko",
+            "album": null,
+            "releaseYear": "2007",
             "genre": null,
             "description": null
         },
@@ -428,6 +509,15 @@
             "videoId": "ev9d_o4KVOo",
             "title": "Underground",
             "artist": "Das Pop",
+            "album": null,
+            "releaseYear": "2008",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "-6mVG_DUMVs",
+            "title": "Animals Will Save the World",
+            "artist": "Joshua",
             "album": null,
             "releaseYear": "2008",
             "genre": null,
@@ -515,9 +605,45 @@
             "description": null
         },
         {
+            "videoId": "8mCLc332sTM",
+            "title": "Dusty Men",
+            "artist": "Saule & Charlie Winston",
+            "album": null,
+            "releaseYear": "2012",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "aVaiO2Za9C4",
+            "title": "The Outsiders",
+            "artist": "Joshua",
+            "album": null,
+            "releaseYear": "2012",
+            "genre": null,
+            "description": null
+        },
+        {
             "videoId": "dUzvuA27wk4",
             "title": "Let Them Talk",
             "artist": "Noa Moon",
+            "album": null,
+            "releaseYear": "2013",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "TxXL2m0ZKzA",
+            "title": "I'm Gonna Leave You",
+            "artist": "Mélanie De Biasio",
+            "album": null,
+            "releaseYear": "2013",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "QTa0uPhjMMA",
+            "title": "I'm Your Sacrifice",
+            "artist": "Ozark Henry",
             "album": null,
             "releaseYear": "2013",
             "genre": null,
@@ -572,6 +698,15 @@
             "videoId": "GGhKPm18E48",
             "title": "Macarena",
             "artist": "Damso",
+            "album": null,
+            "releaseYear": "2017",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "9OEB4WvyaZw",
+            "title": "Taboo",
+            "artist": "Typh Barrow",
             "album": null,
             "releaseYear": "2017",
             "genre": null,
