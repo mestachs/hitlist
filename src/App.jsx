@@ -18,6 +18,18 @@ const SNIPPET_START = 60;
 const SNIPPET_SECONDS = 20;
 const RING = 2 * Math.PI * 46;
 
+const ICONS = {
+  prev: "M6 5h2v14H6zM20 5v14L9 12z",
+  next: "M16 5h2v14h-2zM4 5v14l11-7z",
+  play: "M7 4v16l13-8z",
+  pause: "M6 4h4v16H6zM14 4h4v16h-4z",
+};
+const Icon = ({ name }) => (
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden>
+    <path d={ICONS[name]} />
+  </svg>
+);
+
 function formatAnswer(type, answer, t) {
   if (QUESTIONS[type].input === "choice") return t(answer);
   if (QUESTIONS[type].input === "decade") return `${answer}s`;
@@ -40,6 +52,7 @@ export default function App() {
   const [snippetOver, setSnippetOver] = useState(false);
   const [notice, setNotice] = useState("");
   const [playing, setPlaying] = useState(false);
+  const [radio, setRadio] = useState({ songs: [], index: 0 });
   const player = useRef(null);
 
   useEffect(() => {
@@ -97,6 +110,19 @@ export default function App() {
     }
   }
 
+  // listen-only mode: full songs, one after the other, only artist + title shown
+  function startRadio() {
+    const songs = shuffle(playlists[playlistId].songs.filter((s) => s.videoId));
+    radioGo(songs, 0);
+  }
+
+  function radioGo(songs, index) {
+    const i = (index + songs.length) % songs.length;
+    setRadio({ songs, index: i });
+    setPhase("radio");
+    player.current.play(songs[i].videoId, 0, Infinity);
+  }
+
   // cover shown while not playing: replay an ended snippet, otherwise resume (e.g. autoplay was blocked)
   function coverClick() {
     if (phase === "listening" && snippetOver) {
@@ -109,6 +135,7 @@ export default function App() {
 
   // the player already had a click this round, so the replacement song can start right away
   function skipUnavailable() {
+    if (phase === "radio") return radioGo(radio.songs, radio.index + 1);
     if (phase !== "listening") return;
     setNotice(t("unavailable"));
     setTimeout(() => setNotice(""), 2500);
@@ -120,6 +147,8 @@ export default function App() {
 
   const last = history.at(-1);
   const inGame = phase === "ready" || phase === "listening" || phase === "revealed";
+  const onStage = inGame || phase === "radio";
+  const track = phase === "radio" ? radio.songs[radio.index] : null;
   const roundNumber = Math.min(history.length + (phase === "revealed" ? 0 : 1), totalRounds);
   const remaining = Math.ceil(SNIPPET_SECONDS * (1 - progress));
   // video hidden on the "Ready?" screen and whenever it is not playing (YouTube shows its own overlays then)
@@ -177,17 +206,20 @@ export default function App() {
           <button className="btn primary big" onClick={startGame} disabled={!playerReady || !playlists[playlistId]}>
             ▶ {playerReady ? t("start") : t("loading")}
           </button>
+          <button className="btn ghost" onClick={startRadio} disabled={!playerReady || !playlists[playlistId]}>
+            🎧 {t("listenOnly")}
+          </button>
           <p className="hint">{t("rounds", { n: ROUNDS })} · {SNIPPET_SECONDS}{t("s")}</p>
         </main>
       )}
 
-      <section className={`stage ${inGame ? "" : "offstage"} ${phase === "revealed" ? "revealed" : ""}`}>
+      <section className={`stage ${onStage ? "" : "offstage"} ${phase === "revealed" ? "revealed" : ""}`}>
         <div className="screen">
           <SnippetPlayer
             ref={player}
             onReady={() => setPlayerReady(true)}
             onProgress={setProgress}
-            onSnippetEnd={() => setSnippetOver(true)}
+            onSnippetEnd={() => (phase === "radio" ? radioGo(radio.songs, radio.index + 1) : setSnippetOver(true))}
             onUnavailable={skipUnavailable}
             onPlayingChange={setPlaying}
           />
@@ -221,11 +253,11 @@ export default function App() {
                   </svg>
                 )}
                 <div className="vinyl">
-                  <div className="label">{snippetOver || phase === "revealed" ? "▶" : "?"}</div>
+                  <div className="label">{snippetOver || phase === "revealed" || phase === "radio" ? "▶" : "?"}</div>
                 </div>
               </div>
               <div className="cover-text">
-                {phase === "revealed"
+                {phase === "revealed" || phase === "radio"
                   ? ""
                   : snippetOver
                     ? t("snippetOver")
@@ -254,6 +286,42 @@ export default function App() {
               ↺ {t("replay")}
             </button>
             <Question key={history.length} type={round.type} onAnswer={answer} t={t} disabled={phase === "ready"} />
+          </>
+        )}
+
+        {track && (
+          <>
+            <div className="card now-playing">
+              <h2 className="song-title">{track.title}</h2>
+              <p className="song-artist">{track.artist}</p>
+              <div className="controls">
+                <button className="round-btn" onClick={() => radioGo(radio.songs, radio.index - 1)} aria-label="previous">
+                  <Icon name="prev" />
+                </button>
+                <button
+                  className="round-btn play"
+                  onClick={() => (playing ? player.current.pause() : player.current.resume())}
+                  aria-label={playing ? "pause" : "play"}
+                >
+                  <Icon name={playing ? "pause" : "play"} />
+                </button>
+                <button className="round-btn" onClick={() => radioGo(radio.songs, radio.index + 1)} aria-label="next">
+                  <Icon name="next" />
+                </button>
+              </div>
+            </div>
+            <ol className="recap tracklist">
+              {radio.songs.map((s, i) => (
+                <li key={s.videoId + i} className={i === radio.index ? "current" : ""}>
+                  <button onClick={() => radioGo(radio.songs, i)}>
+                    <span className="track-no">{i === radio.index ? "♫" : i + 1}</span>
+                    <span>
+                      <b>{s.title}</b> <small>{s.artist}</small>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
           </>
         )}
 

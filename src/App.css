@@ -565,3 +565,59 @@ fieldset.question:disabled {
   display: block;
   margin: 0 auto;
 }
+
+/* listen-only mode */
+.menu > .btn.ghost {
+  margin-left: 10px;
+}
+.now-playing {
+  text-align: center;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+.round-btn.play {
+  width: 64px;
+  height: 64px;
+  border: 0;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.tracklist {
+  margin-top: 0;
+}
+.tracklist li {
+  display: block;
+  padding: 0;
+}
+.tracklist button {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 10px 6px;
+  border-radius: 8px;
+}
+.tracklist button:hover {
+  background: var(--card);
+}
+.tracklist .current b {
+  color: var(--accent);
+}
+.track-no {
+  width: 2ch;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.controls .round-btn {
+  display: grid;
+  place-items: center;
+}
