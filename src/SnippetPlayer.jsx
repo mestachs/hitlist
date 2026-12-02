@@ -20,27 +20,57 @@ export default function SnippetPlayer({ ref, onReady, onProgress, onSnippetEnd, 
   const player = useRef(null);
   const snippet = useRef(null); // { videoId, start, duration, limited }
   const wasPlaying = useRef(false);
+  const fade = useRef(null); // { timer, volume } while fading out
+
+  // stops a fade in progress and puts the volume back where it was
+  function cancelFade() {
+    if (!fade.current) return;
+    clearInterval(fade.current.timer);
+    player.current?.setVolume(fade.current.volume);
+    fade.current = null;
+  }
 
   useImperativeHandle(ref, () => ({
     play(videoId, start, duration) {
+      cancelFade();
       snippet.current = { videoId, start, duration, limited: true };
       player.current?.loadVideoById({ videoId, startSeconds: start });
     },
     replay() {
       if (!snippet.current) return;
+      cancelFade();
       snippet.current.limited = true;
       player.current?.seekTo(snippet.current.start, true);
       player.current?.playVideo();
     },
     release() {
+      cancelFade();
       if (snippet.current) snippet.current.limited = false;
       player.current?.playVideo();
     },
     resume() {
+      cancelFade();
       player.current?.playVideo();
     },
     pause() {
       player.current?.pauseVideo();
+    },
+    // lowers the volume to zero over `ms`, then pauses and restores the volume for the next song
+    fadeOut(ms = 1000) {
+      const p = player.current;
+      if (!p || fade.current) return;
+      const volume = p.getVolume();
+      const steps = 20;
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        p.setVolume(Math.round(volume * (1 - step / steps)));
+        if (step >= steps) {
+          p.pauseVideo();
+          cancelFade();
+        }
+      }, ms / steps);
+      fade.current = { timer, volume };
     },
   }));
 

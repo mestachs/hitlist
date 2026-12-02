@@ -138,8 +138,8 @@ export default function App() {
   }
 
   function next() {
+    player.current.fadeOut();
     if (history.length >= totalRounds || queue.length === 0) {
-      player.current.pause();
       setPhase("over");
     } else {
       startRound(queue);
