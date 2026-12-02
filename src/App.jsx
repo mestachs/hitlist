@@ -12,6 +12,7 @@ const PLAYLISTS = [
   { id: "french-classics", file: "playlist-french-classics.json", flag: "🥖" },
   { id: "dance", file: "playlist-dance.json", flag: "🪩" },
   { id: "ados-fr", file: "playlist-ados-fr.json", flag: "🎧" },
+  { id: "rap", file: "playlist-rap.json", flag: "🎤" },
 ];
 const ROUNDS = 10;
 const SNIPPET_START = 60;
