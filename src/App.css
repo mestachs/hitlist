@@ -682,3 +682,94 @@ fieldset.question:disabled {
 .muted {
   color: var(--muted);
 }
+
+/* listen mode: player stays on top, only the track list scrolls */
+.app.radio {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+.app.radio .stage {
+  flex: 1;
+  min-height: 0;
+}
+.app.radio .screen,
+.app.radio .now-playing,
+.app.radio .segmented {
+  flex-shrink: 0;
+}
+.app.radio .tracklist {
+  flex: 1;
+  min-height: 90px;
+  overflow-y: auto;
+  margin-bottom: 0;
+  padding-bottom: 16px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.app.radio .stage {
+  gap: 10px;
+}
+.app.radio .now-playing {
+  padding: 12px 16px;
+}
+.app.radio .now-playing .song-artist {
+  margin-bottom: 6px;
+}
+.app.radio .now-playing .yt-link {
+  margin-bottom: 4px;
+}
+.app.radio .now-playing .controls {
+  margin-top: 4px;
+}
+.app.radio .screen {
+  width: min(100%, calc(40dvh * 16 / 9));
+  align-self: center;
+}
+
+/* listen mode: equalizer bars, animated while the song plays */
+.eq {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+  margin-bottom: 8px;
+}
+.eq span {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(to top, var(--accent-2), var(--accent));
+  transform-origin: bottom;
+  transform: scaleY(0.12);
+  opacity: 0.5;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.eq.on span {
+  opacity: 1;
+  animation: eq-bounce var(--d) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes eq-bounce {
+  0% { transform: scaleY(0.15); }
+  40% { transform: scaleY(calc(var(--peak) * 0.6)); }
+  70% { transform: scaleY(0.3); }
+  100% { transform: scaleY(var(--peak)); }
+}
+.now-playing.is-playing {
+  animation: np-glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes np-glow {
+  from { box-shadow: 0 0 0 rgba(255, 61, 129, 0); }
+  to { box-shadow: 0 0 28px rgba(255, 61, 129, 0.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq.on span,
+  .now-playing.is-playing {
+    animation: none;
+  }
+  .eq.on span {
+    transform: scaleY(var(--peak));
+  }
+}

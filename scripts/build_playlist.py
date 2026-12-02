@@ -63,6 +63,15 @@ def oembed(client: httpx.Client, video_id: str) -> dict | None:
     return r.json() if r.status_code == 200 else None  # 401: embedding disabled
 
 
+def playable(client: httpx.Client, video_id: str) -> bool:
+    """oEmbed says 200 for age-restricted videos too: they then need a login and never play in the game."""
+    page = client.get("https://www.youtube.com/watch", params={"v": video_id}).text
+    status = re.search(r'"playabilityStatus":\{"status":"(\w+)"', page)
+    embed = re.search(r'"playableInEmbed":(\w+)', page)
+    # no status found (consent page, layout change): don't reject
+    return (not status or status.group(1) == "OK") and (not embed or embed.group(1) == "true")
+
+
 def read_tsv(path: Path) -> tuple[str, list[tuple[str, str, str]]]:
     name, songs = path.stem, []
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -92,7 +101,7 @@ def main(tsv: str, out: str) -> None:
                 best = None
                 for rank, candidate in enumerate(search(client, f"{artist} {title} official")):
                     meta = oembed(client, candidate)
-                    if meta and looks_like(title, meta["title"]):
+                    if meta and looks_like(title, meta["title"]) and playable(client, candidate):
                         score = quality(meta) - rank
                         if best is None or score > best[0]:
                             best = (score, candidate, meta["title"])

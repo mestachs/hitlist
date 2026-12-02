@@ -13,8 +13,29 @@ const PLAYLISTS = [
   { id: "dance", file: "playlist-dance.json", flag: "🪩" },
   { id: "ados-fr", file: "playlist-ados-fr.json", flag: "🎧" },
   { id: "rap", file: "playlist-rap.json", flag: "🎤" },
+  { id: "belgian", file: "playlist-belgian.json", flag: "🇧🇪" },
 ];
 const ROUNDS = 10;
+
+// The audio lives in YouTube's cross-origin iframe, so it can't be analysed:
+// the bars dance while the song plays and freeze when it is paused.
+const EQ_BARS = Array.from({ length: 28 }, (_, i) => ({
+  duration: 0.45 + ((i * 37) % 11) / 20,
+  delay: -((i * 53) % 17) / 10,
+  peak: 0.45 + ((i * 29) % 13) / 24,
+}));
+function Equalizer({ on }) {
+  return (
+    <div className={`eq ${on ? "on" : ""}`} aria-hidden="true">
+      {EQ_BARS.map((b, i) => (
+        <span
+          key={i}
+          style={{ "--d": `${b.duration}s`, "--delay": `${b.delay}s`, "--peak": b.peak }}
+        />
+      ))}
+    </div>
+  );
+}
 const SNIPPET_START = 60;
 const SNIPPET_SECONDS = 20;
 const MIX = "mix";
@@ -249,13 +270,19 @@ export default function App() {
     if (!radio.shuffled) params.set("shuffle", "0");
     window.history.replaceState(null, "", `${clean}#${params}`);
   }, [phase, track, playlistId, radio.all, radio.shuffled, shared]);
+
+  // keep the current song visible in the scrolling track list
+  const tracklist = useRef(null);
+  useEffect(() => {
+    tracklist.current?.querySelector(".current")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [track]);
   const roundNumber = Math.min(history.length + (phase === "revealed" ? 0 : 1), totalRounds);
   const remaining = Math.ceil(SNIPPET_SECONDS * (1 - progress));
   // video hidden on the "Ready?" screen and whenever it is not playing (YouTube shows its own overlays then)
   const showCover = phase === "ready" || !playing;
 
   return (
-    <div className="app">
+    <div className={`app ${phase === "radio" ? "radio" : ""}`}>
       <header className="topbar">
         <button className="brand" onClick={() => { player.current?.pause(); setPhase("menu"); }}>
           <span className="brand-icon">♫</span> Hitlist
@@ -413,7 +440,8 @@ export default function App() {
 
         {track && (
           <>
-            <div className="card now-playing">
+            <div className={`card now-playing ${playing ? "is-playing" : ""}`}>
+              <Equalizer on={playing} />
               <h2 className="song-title">{track.title}</h2>
               <p className="song-artist">{track.artist}</p>
               <a
@@ -463,7 +491,7 @@ export default function App() {
                 </button>
               </div>
             )}
-            <ol className="recap tracklist">
+            <ol className="recap tracklist" ref={tracklist}>
               {radio.songs.map((s, i) => (
                 <li key={s.videoId + i} className={i === radio.index ? "current" : ""}>
                   <button onClick={() => radioGo(radio.songs, i)}>
