@@ -23,4 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 env.sh
-demo.py
+demo.py__pycache__

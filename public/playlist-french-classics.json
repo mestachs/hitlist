@@ -1,0 +1,617 @@
+{
+    "name": "Classiques français",
+    "songs": [
+        {
+            "videoId": "rzeLynj1GYM",
+            "title": "La Vie en rose",
+            "artist": "Édith Piaf",
+            "album": null,
+            "releaseYear": "1947",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "oR_SZR_tmxM",
+            "title": "Ne me quitte pas",
+            "artist": "Jacques Brel",
+            "album": null,
+            "releaseYear": "1959",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "rzy2wZSg5ZM",
+            "title": "Non, je ne regrette rien",
+            "artist": "Édith Piaf",
+            "album": null,
+            "releaseYear": "1960",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "m94_C8Z7wLk",
+            "title": "Tous les garçons et les filles",
+            "artist": "Françoise Hardy",
+            "album": null,
+            "releaseYear": "1962",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "sfiuaOWjEkI",
+            "title": "La plus belle pour aller danser",
+            "artist": "Sylvie Vartan",
+            "album": null,
+            "releaseYear": "1964",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "fVfnEyLOkrM",
+            "title": "La Bohème",
+            "artist": "Charles Aznavour",
+            "album": null,
+            "releaseYear": "1965",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "JDkVjrYNyLo",
+            "title": "La poupée qui fait non",
+            "artist": "Michel Polnareff",
+            "album": null,
+            "releaseYear": "1966",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "x8ysx8z3_TQ",
+            "title": "Et moi, et moi, et moi",
+            "artist": "Jacques Dutronc",
+            "album": null,
+            "releaseYear": "1966",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "qjpRSREHX1Y",
+            "title": "Comme d'habitude",
+            "artist": "Claude François",
+            "album": null,
+            "releaseYear": "1967",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "VPOYtC1n5bE",
+            "title": "Initials B.B.",
+            "artist": "Serge Gainsbourg",
+            "album": null,
+            "releaseYear": "1968",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "PT7U_GzRIv0",
+            "title": "Les copains d'abord",
+            "artist": "Georges Brassens",
+            "album": null,
+            "releaseYear": "1964",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "bb-DKKRN4o8",
+            "title": "Les Champs-Élysées",
+            "artist": "Joe Dassin",
+            "album": null,
+            "releaseYear": "1969",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "GlpDf6XX_j0",
+            "title": "Je t'aime... moi non plus",
+            "artist": "Serge Gainsbourg & Jane Birkin",
+            "album": null,
+            "releaseYear": "1969",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "9AkXfk4M0pw",
+            "title": "Les bals populaires",
+            "artist": "Michel Sardou",
+            "album": null,
+            "releaseYear": "1970",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "hHiD6ShYCCA",
+            "title": "Une belle histoire",
+            "artist": "Michel Fugain",
+            "album": null,
+            "releaseYear": "1972",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "tQb4eWCAq8c",
+            "title": "L'été indien",
+            "artist": "Joe Dassin",
+            "album": null,
+            "releaseYear": "1975",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "Z2OawuAcIF4",
+            "title": "Le paradis blanc",
+            "artist": "Michel Berger",
+            "album": null,
+            "releaseYear": "1990",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "Ln31raI2ezY",
+            "title": "Ça plane pour moi",
+            "artist": "Plastic Bertrand",
+            "album": null,
+            "releaseYear": "1977",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "KG-q7vzxKY8",
+            "title": "Allô maman bobo",
+            "artist": "Alain Souchon",
+            "album": null,
+            "releaseYear": "1977",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "CHp4Z8xZpsM",
+            "title": "En chantant",
+            "artist": "Michel Sardou",
+            "album": null,
+            "releaseYear": "1978",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "YP-P6tBexhk",
+            "title": "Ça (c'est vraiment toi)",
+            "artist": "Téléphone",
+            "album": null,
+            "releaseYear": "1982",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "6uvdSHkKj00",
+            "title": "Laisse béton",
+            "artist": "Renaud",
+            "album": null,
+            "releaseYear": "1977",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "gPKqSkC4-Rw",
+            "title": "Gaby oh Gaby",
+            "artist": "Alain Bashung",
+            "album": null,
+            "releaseYear": "1980",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "-boDeijWuOY",
+            "title": "Quand la musique est bonne",
+            "artist": "Jean-Jacques Goldman",
+            "album": null,
+            "releaseYear": "1982",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "M7X6oYg6iro",
+            "title": "L'aventurier",
+            "artist": "Indochine",
+            "album": null,
+            "releaseYear": "1982",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "zO_q3kLdNCs",
+            "title": "La groupie du pianiste",
+            "artist": "Michel Berger",
+            "album": null,
+            "releaseYear": "1980",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "O4ACXQxCgc8",
+            "title": "L'Aziza",
+            "artist": "Daniel Balavoine",
+            "album": null,
+            "releaseYear": "1985",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "Ft2U58G5Szw",
+            "title": "Week-end à Rome",
+            "artist": "Étienne Daho",
+            "album": null,
+            "releaseYear": "1984",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "_YqzuE-5RE8",
+            "title": "Mistral gagnant",
+            "artist": "Renaud",
+            "album": null,
+            "releaseYear": "1985",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "493R05ifNsI",
+            "title": "Je te donne",
+            "artist": "Jean-Jacques Goldman",
+            "album": null,
+            "releaseYear": "1985",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "lgHGU8gqz9U",
+            "title": "Ella, elle l'a",
+            "artist": "France Gall",
+            "album": null,
+            "releaseYear": "1987",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "NlgmH5q9uNk",
+            "title": "Voyage, voyage",
+            "artist": "Desireless",
+            "album": null,
+            "releaseYear": "1986",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "L6ho6zj9yTc",
+            "title": "Pourvu qu'elles soient douces",
+            "artist": "Mylène Farmer",
+            "album": null,
+            "releaseYear": "1988",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "Ulay2FvUEd8",
+            "title": "Joe le taxi",
+            "artist": "Vanessa Paradis",
+            "album": null,
+            "releaseYear": "1987",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "2ifpq0TmDRE",
+            "title": "Mon mec à moi",
+            "artist": "Patricia Kaas",
+            "album": null,
+            "releaseYear": "1988",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "B3wkEGXJ1SM",
+            "title": "Petite Marie",
+            "artist": "Francis Cabrel",
+            "album": null,
+            "releaseYear": "1974",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "1zWlnzFXcKY",
+            "title": "Marcia Baila",
+            "artist": "Les Rita Mitsouko",
+            "album": null,
+            "releaseYear": "1984",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "r1Le-dAocI8",
+            "title": "Désenchantée",
+            "artist": "Mylène Farmer",
+            "album": null,
+            "releaseYear": "1991",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "7ceNf9qJjgc",
+            "title": "Je danse le mia",
+            "artist": "IAM",
+            "album": null,
+            "releaseYear": "1994",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "AzaTyxMduH4",
+            "title": "Pour que tu m'aimes encore",
+            "artist": "Céline Dion",
+            "album": null,
+            "releaseYear": "1995",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "BRTDC9Z5UdE",
+            "title": "J't'emmène au vent",
+            "artist": "Louise Attaque",
+            "album": null,
+            "releaseYear": "1997",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "rs6Y4kZ8qtw",
+            "title": "Me gustas tú",
+            "artist": "Manu Chao",
+            "album": null,
+            "releaseYear": "2001",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "T1rdEgF29FQ",
+            "title": "Près de moi",
+            "artist": "Lorie",
+            "album": null,
+            "releaseYear": "2001",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "NrgcRvBJYBE",
+            "title": "Le vent nous portera",
+            "artist": "Noir Désir",
+            "album": null,
+            "releaseYear": "2001",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "3X-KbPmOx8s",
+            "title": "Le dîner",
+            "artist": "Bénabar",
+            "album": null,
+            "releaseYear": "2005",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "OC2R5fvJsxo",
+            "title": "La boulette",
+            "artist": "Diam's",
+            "album": null,
+            "releaseYear": "2006",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "xHJoY0oSD_Y",
+            "title": "Caravane",
+            "artist": "Raphael",
+            "album": null,
+            "releaseYear": "2005",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "ap8zzR69tJg",
+            "title": "Saint-Denis",
+            "artist": "Grand Corps Malade",
+            "album": null,
+            "releaseYear": "2006",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "rjsG_WGzgTA",
+            "title": "On s'attache",
+            "artist": "Christophe Maé",
+            "album": null,
+            "releaseYear": "2007",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "0TFNGRYMz1U",
+            "title": "Je veux",
+            "artist": "Zaz",
+            "album": null,
+            "releaseYear": "2010",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "VHoT4N43jK8",
+            "title": "Alors on danse",
+            "artist": "Stromae",
+            "album": null,
+            "releaseYear": "2009",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "69ptYXvUo7M",
+            "title": "Soulman",
+            "artist": "Ben l'Oncle Soul",
+            "album": null,
+            "releaseYear": "2010",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "nq2cr1D3bvQ",
+            "title": "Le sens de la vie",
+            "artist": "Tal",
+            "album": null,
+            "releaseYear": "2012",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "K5KAc5CoCuk",
+            "title": "Dernière danse",
+            "artist": "Indila",
+            "album": null,
+            "releaseYear": "2013",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "oiKj0Z_Xnjc",
+            "title": "Papaoutai",
+            "artist": "Stromae",
+            "album": null,
+            "releaseYear": "2013",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "rMltoD1jCGI",
+            "title": "Bella",
+            "artist": "Maître Gims",
+            "album": null,
+            "releaseYear": "2013",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "63K5VMx2BZM",
+            "title": "Color Gitano",
+            "artist": "Kendji Girac",
+            "album": null,
+            "releaseYear": "2014",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "9RBzsjga73s",
+            "title": "Tilted",
+            "artist": "Christine and the Queens",
+            "album": null,
+            "releaseYear": "2014",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "niyGWxVE-e4",
+            "title": "Avenir",
+            "artist": "Louane",
+            "album": null,
+            "releaseYear": "2015",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "eLYyCFuPCX8",
+            "title": "Je m'en vais",
+            "artist": "Vianney",
+            "album": null,
+            "releaseYear": "2016",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "59Q_lhgGANc",
+            "title": "Makeba",
+            "artist": "Jain",
+            "album": null,
+            "releaseYear": "2015",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "Hi7Rx3En7-k",
+            "title": "Balance ton quoi",
+            "artist": "Angèle",
+            "album": null,
+            "releaseYear": "2019",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "iPGgnzc34tY",
+            "title": "Djadja",
+            "artist": "Aya Nakamura",
+            "album": null,
+            "releaseYear": "2018",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "uWH00ehhLP8",
+            "title": "Respire encore",
+            "artist": "Clara Luciani",
+            "album": null,
+            "releaseYear": "2018",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "P3QS83ubhHE",
+            "title": "Santé",
+            "artist": "Stromae",
+            "album": null,
+            "releaseYear": "2021",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "a79iLjV-HKw",
+            "title": "Bruxelles je t'aime",
+            "artist": "Angèle",
+            "album": null,
+            "releaseYear": "2021",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "c5j9NrWV9cI",
+            "title": "La symphonie des éclairs",
+            "artist": "Zaho de Sagazan",
+            "album": null,
+            "releaseYear": "2023",
+            "genre": null,
+            "description": null
+        },
+        {
+            "videoId": "5RM8GCD6xQM",
+            "title": "Popcorn salé",
+            "artist": "Santa",
+            "album": null,
+            "releaseYear": "2024",
+            "genre": null,
+            "description": null
+        }
+    ]
+}
